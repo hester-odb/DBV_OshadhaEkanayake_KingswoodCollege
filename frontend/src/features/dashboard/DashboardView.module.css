@@ -217,6 +217,25 @@
 }
 
 @media (max-width: 640px) {
+  .hero {
+    padding: 1.25rem;
+    gap: 1.25rem;
+  }
+
+  .pulsePanel {
+    padding: 1.2rem;
+  }
+
+  .heroActions {
+    flex-direction: column;
+  }
+
+  .primaryBtn,
+  .ghostBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
   .grid {
     grid-template-columns: 1fr;
   }

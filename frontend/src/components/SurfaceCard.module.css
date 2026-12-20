@@ -7,6 +7,12 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+@media (max-width: 640px) {
+  .card {
+    padding: 1.1rem;
+  }
+}
+
 .interactive:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
