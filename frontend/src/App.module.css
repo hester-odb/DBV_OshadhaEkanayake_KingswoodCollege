@@ -5,10 +5,8 @@
 }
 
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 10;
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -132,29 +130,13 @@
   display: none;
 }
 
-.drawerBackdrop {
-  position: fixed;
-  inset: 0;
-  top: 58px;
-  background: rgba(15, 23, 42, 0.38);
-  z-index: 28;
-}
-
 .mobileDrawer {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  z-index: 29;
   background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-lg);
-  padding: 0.9rem 1rem 1.15rem;
+  border-top: 1px solid var(--border-subtle);
+  padding: 0.9rem 1rem 1.1rem;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  max-height: calc(100vh - 64px);
-  overflow-y: auto;
 }
 
 .drawerMeta {

@@ -130,58 +130,51 @@ export function App() {
         </div>
 
         {mobileMenuOpen && (
-          <>
-            <div
-              className={styles.drawerBackdrop}
-              onClick={() => setMobileMenuOpen(false)}
-              aria-hidden="true"
-            />
-            <nav
-              id="mobile-nav-drawer"
-              className={styles.mobileDrawer}
-              aria-label="Mobile navigation"
+          <nav
+            id="mobile-nav-drawer"
+            className={styles.mobileDrawer}
+            aria-label="Mobile navigation"
+          >
+            <div className={styles.drawerMeta}>
+              <span className={styles.modeBadge}>
+                {connMode === 'live-api'
+                  ? 'Live API'
+                  : connMode === 'standalone-local'
+                    ? 'Standalone Mode'
+                    : 'Checking...'}
+              </span>
+              <span className={styles.drawerProgress}>
+                {snapshot.completedCount}/{snapshot.totalPillars} completed
+              </span>
+            </div>
+
+            <button
+              type="button"
+              className={`${styles.drawerItem} ${route === 'overview' ? styles.drawerItemActive : ''}`}
+              onClick={() => navigate('overview')}
             >
-              <div className={styles.drawerMeta}>
-                <span className={styles.modeBadge}>
-                  {connMode === 'live-api'
-                    ? 'Live API'
-                    : connMode === 'standalone-local'
-                      ? 'Standalone Mode'
-                      : 'Checking...'}
-                </span>
-                <span className={styles.drawerProgress}>
-                  {snapshot.completedCount}/{snapshot.totalPillars} completed
-                </span>
-              </div>
+              <ShieldCheck size={18} />
+              <span>Overview Hub</span>
+            </button>
 
-              <button
-                type="button"
-                className={`${styles.drawerItem} ${route === 'overview' ? styles.drawerItemActive : ''}`}
-                onClick={() => navigate('overview')}
-              >
-                <ShieldCheck size={18} />
-                <span>Overview Hub</span>
-              </button>
-
-              {PILLAR_CATALOG.map((pillar) => {
-                const progress = snapshot.pillars[pillar.id];
-                return (
-                  <button
-                    key={pillar.id}
-                    type="button"
-                    className={`${styles.drawerItem} ${route === pillar.id ? styles.drawerItemActive : ''}`}
-                    onClick={() => navigate(pillar.id)}
-                  >
-                    <PillarIcon pillarId={pillar.id} size={18} />
-                    <span className={styles.drawerItemText}>{pillar.shortLabel}</span>
-                    {progress.completed && (
-                      <span className={styles.drawerScore}>{progress.score}%</span>
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
-          </>
+            {PILLAR_CATALOG.map((pillar) => {
+              const progress = snapshot.pillars[pillar.id];
+              return (
+                <button
+                  key={pillar.id}
+                  type="button"
+                  className={`${styles.drawerItem} ${route === pillar.id ? styles.drawerItemActive : ''}`}
+                  onClick={() => navigate(pillar.id)}
+                >
+                  <PillarIcon pillarId={pillar.id} size={18} />
+                  <span className={styles.drawerItemText}>{pillar.shortLabel}</span>
+                  {progress.completed && (
+                    <span className={styles.drawerScore}>{progress.score}%</span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
         )}
       </header>
 
