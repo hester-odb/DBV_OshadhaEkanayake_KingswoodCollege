@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, Moon, ShieldCheck, Sun } from 'lucide-react';
 import styles from './App.module.css';
 import { PILLAR_CATALOG, PillarId } from './core/pillarCatalog';
+import { ConnectionMode, resilienceApi } from './core/ResilienceApiService';
 import { progressStore } from './core/ResilienceProgressStore';
 import { themeController } from './core/ThemeController';
 import { DashboardView } from './features/dashboard';
@@ -18,13 +19,17 @@ export function App() {
   const [route, setRoute] = useState<ActiveRoute>('overview');
   const [snapshot, setSnapshot] = useState(() => progressStore.getSnapshot());
   const [theme, setTheme] = useState(() => themeController.theme);
+  const [connMode, setConnMode] = useState<ConnectionMode>(() => resilienceApi.mode);
 
   useEffect(() => {
     const unsubProgress = progressStore.subscribe(setSnapshot);
     const unsubTheme = themeController.subscribe(setTheme);
+    const unsubMode = resilienceApi.subscribeMode(setConnMode);
+    void resilienceApi.checkHealth();
     return () => {
       unsubProgress();
       unsubTheme();
+      unsubMode();
     };
   }, []);
 
@@ -78,6 +83,16 @@ export function App() {
           </nav>
 
           <div className={styles.rightActions}>
+            <span
+              className={styles.modeBadge}
+              title="Automatically connects to localhost:4000 when running, or runs standalone locally"
+            >
+              {connMode === 'live-api'
+                ? 'Live API'
+                : connMode === 'standalone-local'
+                  ? 'Standalone'
+                  : 'Checking...'}
+            </span>
             <span className={styles.pulseBadge} title="Overall Digital Resilience Pulse">
               Pulse {snapshot.overallScore}%
             </span>

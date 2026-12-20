@@ -18,6 +18,17 @@ export class ApiError extends Error {
   }
 }
 
+function resolveDefaultBaseUrl(): string {
+  if (typeof window === 'undefined') return '/api/v1';
+  if (window.location.protocol === 'file:') {
+    return 'http://localhost:4000/api/v1';
+  }
+  if (window.location.port === '5173') {
+    return '/api/v1';
+  }
+  return 'http://localhost:4000/api/v1';
+}
+
 /**
  * Encapsulates HTTP transport, timeouts, and error normalization.
  */
@@ -25,7 +36,7 @@ export class ApiClient {
   readonly #baseUrl: string;
   readonly #timeoutMs: number;
 
-  constructor(baseUrl: string = '/api/v1', timeoutMs: number = 8000) {
+  constructor(baseUrl: string = resolveDefaultBaseUrl(), timeoutMs: number = 1800) {
     this.#baseUrl = baseUrl.replace(/\/$/, '');
     this.#timeoutMs = timeoutMs;
   }
@@ -72,7 +83,7 @@ export class ApiClient {
         throw new ApiError('The server took too long to respond.', 408, 'TIMEOUT');
       }
       throw new ApiError(
-        'Cannot reach the RESILIA backend service. Check that the API server is running.',
+        'RESILIA backend service unreachable.',
         0,
         'NETWORK_ERROR'
       );

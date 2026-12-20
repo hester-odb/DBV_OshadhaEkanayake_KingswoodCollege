@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "watch": "node build-standalone.mjs --watch",
+    "build": "tsc -b && node build-standalone.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

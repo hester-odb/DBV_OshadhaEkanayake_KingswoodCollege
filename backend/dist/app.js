@@ -33,7 +33,16 @@ export function createApp(config = new ServerConfig()) {
     });
     app.use(helmet());
     app.use(cors({
-        origin: config.corsOrigin,
+        origin: (origin, callback) => {
+            if (!origin ||
+                origin === 'null' ||
+                origin === config.corsOrigin ||
+                /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+                callback(null, true);
+                return;
+            }
+            callback(new Error('Not allowed by CORS'));
+        },
         methods: ['GET', 'POST', 'PATCH'],
     }));
     app.use(express.json({ limit: '32kb' }));

@@ -1,4 +1,5 @@
-import { ApiClient } from './ApiClient';
+import { ApiClient, ApiError } from './ApiClient';
+import { OfflineResilienceEngine } from './OfflineResilienceEngine';
 
 export interface CharterRule {
   readonly id?: string;
@@ -71,39 +72,82 @@ export interface DetoxChallenge {
   readonly benefit: string;
 }
 
+export type ConnectionMode = 'connecting' | 'live-api' | 'standalone-local';
+type ModeListener = (mode: ConnectionMode) => void;
+
 /**
- * Encapsulates all RESILIA backend API interactions behind strongly-typed methods.
+ * Encapsulates all RESILIA backend API interactions with automatic standalone offline fallback.
  */
 export class ResilienceApiService {
   readonly #client: ApiClient;
+  readonly #offline: OfflineResilienceEngine;
+  #mode: ConnectionMode = 'connecting';
+  readonly #modeListeners = new Set<ModeListener>();
 
-  constructor(client: ApiClient = new ApiClient()) {
+  constructor(
+    client: ApiClient = new ApiClient(),
+    offline: OfflineResilienceEngine = new OfflineResilienceEngine()
+  ) {
     this.#client = client;
+    this.#offline = offline;
   }
 
-  async checkHealth(): Promise<{ status: string; uptimeSeconds: number }> {
-    return this.#client.get('/health');
+  get mode(): ConnectionMode {
+    return this.#mode;
+  }
+
+  subscribeMode(listener: ModeListener): () => void {
+    this.#modeListeners.add(listener);
+    return () => {
+      this.#modeListeners.delete(listener);
+    };
+  }
+
+  async checkHealth(): Promise<{ status: string; mode: ConnectionMode }> {
+    try {
+      const res = await this.#client.get<{ status: string }>('/health');
+      this.#setMode('live-api');
+      return { status: res.status, mode: 'live-api' };
+    } catch {
+      this.#setMode('standalone-local');
+      return { status: 'local', mode: 'standalone-local' };
+    }
   }
 
   async getForensicCases(): Promise<PublicForensicCase[]> {
-    const res = await this.#client.get<{ cases: PublicForensicCase[] }>('/scenarios/forensics');
-    return res.cases;
+    return this.#withFallback(
+      async () => {
+        const res = await this.#client.get<{ cases: PublicForensicCase[] }>('/scenarios/forensics');
+        return res.cases;
+      },
+      () => this.#offline.getForensicCases()
+    );
   }
 
   async verifyForensicCase(
     caseId: string,
     selectedSegmentIds: string[]
   ): Promise<ForensicEvaluation> {
-    const res = await this.#client.post<{ result: ForensicEvaluation }>(
-      `/scenarios/forensics/${encodeURIComponent(caseId)}/verify`,
-      { selectedSegmentIds }
+    return this.#withFallback(
+      async () => {
+        const res = await this.#client.post<{ result: ForensicEvaluation }>(
+          `/scenarios/forensics/${encodeURIComponent(caseId)}/verify`,
+          { selectedSegmentIds }
+        );
+        return res.result;
+      },
+      () => this.#offline.verifyForensicCase(caseId, selectedSegmentIds)
     );
-    return res.result;
   }
 
   async listPledges(): Promise<KindnessPledge[]> {
-    const res = await this.#client.get<{ pledges: KindnessPledge[] }>('/pledges');
-    return res.pledges;
+    return this.#withFallback(
+      async () => {
+        const res = await this.#client.get<{ pledges: KindnessPledge[] }>('/pledges');
+        return res.pledges;
+      },
+      () => this.#offline.listPledges()
+    );
   }
 
   async createPledge(input: {
@@ -111,30 +155,50 @@ export class ResilienceApiService {
     message: string;
     category: PledgeCategory;
   }): Promise<KindnessPledge> {
-    const res = await this.#client.post<{ pledge: KindnessPledge }>('/pledges', input);
-    return res.pledge;
+    return this.#withFallback(
+      async () => {
+        const res = await this.#client.post<{ pledge: KindnessPledge }>('/pledges', input);
+        return res.pledge;
+      },
+      () => this.#offline.createPledge(input)
+    );
   }
 
   async cheerPledge(id: string): Promise<KindnessPledge> {
-    const res = await this.#client.patch<{ pledge: KindnessPledge }>(
-      `/pledges/${encodeURIComponent(id)}/cheer`
+    return this.#withFallback(
+      async () => {
+        const res = await this.#client.patch<{ pledge: KindnessPledge }>(
+          `/pledges/${encodeURIComponent(id)}/cheer`
+        );
+        return res.pledge;
+      },
+      () => this.#offline.cheerPledge(id)
     );
-    return res.pledge;
   }
 
   async createCharter(input: {
     ownerAlias: string;
     rules: Array<{ category: string; statement: string }>;
   }): Promise<DigitalCharter> {
-    const res = await this.#client.post<{ charter: DigitalCharter }>('/charters', input);
-    return res.charter;
+    return this.#withFallback(
+      async () => {
+        const res = await this.#client.post<{ charter: DigitalCharter }>('/charters', input);
+        return res.charter;
+      },
+      () => this.#offline.createCharter(input)
+    );
   }
 
   async getCharterByCode(shareCode: string): Promise<DigitalCharter> {
-    const res = await this.#client.get<{ charter: DigitalCharter }>(
-      `/charters/${encodeURIComponent(shareCode.trim())}`
+    return this.#withFallback(
+      async () => {
+        const res = await this.#client.get<{ charter: DigitalCharter }>(
+          `/charters/${encodeURIComponent(shareCode.trim())}`
+        );
+        return res.charter;
+      },
+      () => this.#offline.getCharterByCode(shareCode)
     );
-    return res.charter;
   }
 
   async evaluateHabits(input: {
@@ -144,13 +208,48 @@ export class ResilienceApiService {
     lateNightMinutes: number;
     breaksPerHour: number;
   }): Promise<HabitEvaluation> {
-    const res = await this.#client.post<{ evaluation: HabitEvaluation }>('/habits/evaluate', input);
-    return res.evaluation;
+    return this.#withFallback(
+      async () => {
+        const res = await this.#client.post<{ evaluation: HabitEvaluation }>(
+          '/habits/evaluate',
+          input
+        );
+        return res.evaluation;
+      },
+      () => this.#offline.evaluateHabits(input)
+    );
   }
 
   async getDetoxChallenges(): Promise<DetoxChallenge[]> {
-    const res = await this.#client.get<{ challenges: DetoxChallenge[] }>('/detox/challenges');
-    return res.challenges;
+    return this.#withFallback(
+      async () => {
+        const res = await this.#client.get<{ challenges: DetoxChallenge[] }>('/detox/challenges');
+        return res.challenges;
+      },
+      () => this.#offline.getDetoxChallenges()
+    );
+  }
+
+  async #withFallback<T>(remoteCall: () => Promise<T>, offlineCall: () => T): Promise<T> {
+    try {
+      const result = await remoteCall();
+      this.#setMode('live-api');
+      return result;
+    } catch (error) {
+      if (error instanceof ApiError && error.code !== 'NETWORK_ERROR' && error.code !== 'TIMEOUT') {
+        throw error;
+      }
+      this.#setMode('standalone-local');
+      return offlineCall();
+    }
+  }
+
+  #setMode(next: ConnectionMode): void {
+    if (this.#mode === next) return;
+    this.#mode = next;
+    for (const listener of this.#modeListeners) {
+      listener(next);
+    }
   }
 }
 
