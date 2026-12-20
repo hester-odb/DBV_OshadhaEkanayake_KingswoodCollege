@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pledge-1",
+    "author": "Maya Lin",
+    "message": "When I see someone piled on in a group chat, I reach out privately and change the tone publicly.",
+    "category": "upstander",
+    "cheers": 18,
+    "createdAt": "2026-12-10T09:30:00.000Z"
+  },
+  {
+    "id": "pledge-2",
+    "author": "Arjun Mehta",
+    "message": "Before replying in anger, I pause for 60 seconds and ask: would I say this face-to-face?",
+    "category": "empathy",
+    "cheers": 14,
+    "createdAt": "2026-12-11T14:15:00.000Z"
+  },
+  {
+    "id": "pledge-3",
+    "author": "Sofia Reyes",
+    "message": "I never forward screenshots meant to embarrass a classmate—privacy is basic respect.",
+    "category": "respect",
+    "cheers": 23,
+    "createdAt": "2026-12-12T18:45:00.000Z"
+  }
+]

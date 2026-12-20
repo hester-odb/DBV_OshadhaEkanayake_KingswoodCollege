@@ -1,0 +1,192 @@
+[
+  {
+    "id": "case-bank-alert",
+    "title": "Urgent Account Suspension Notice",
+    "medium": "email",
+    "difficulty": "starter",
+    "senderOrSource": "security@paypa1-verify-support.com",
+    "subjectOrHeadline": "ACTION REQUIRED: Your account will be locked in 2 hours",
+    "timestampLabel": "Today, 08:14 AM",
+    "segments": [
+      {
+        "id": "seg-sender",
+        "label": "Sender Address",
+        "text": "From: PayPal Security <security@paypa1-verify-support.com>"
+      },
+      {
+        "id": "seg-greeting",
+        "label": "Greeting",
+        "text": "Dear Valued Customer,"
+      },
+      {
+        "id": "seg-body-1",
+        "label": "Alert Body",
+        "text": "Unusual login activity was detected on your wallet. Failure to confirm your identity within 2 hours will result in permanent suspension."
+      },
+      {
+        "id": "seg-cta",
+        "label": "Verification Link",
+        "text": "Verify now at: http://paypa1-verify-support.com/restore-access"
+      },
+      {
+        "id": "seg-footer",
+        "label": "Reference Footer",
+        "text": "Case ID #88412 — Automated Security Notice"
+      }
+    ],
+    "clues": [
+      {
+        "segmentId": "seg-sender",
+        "reason": "Look-alike domain (\"paypa1\" uses the digit 1 instead of L, and is not paypal.com)."
+      },
+      {
+        "segmentId": "seg-body-1",
+        "reason": "Artificial 2-hour panic deadline designed to rush you past rational verification."
+      },
+      {
+        "segmentId": "seg-cta",
+        "reason": "Unencrypted HTTP link pointing to an external look-alike domain instead of the official app."
+      }
+    ],
+    "takeaway": "Always inspect the exact root domain and navigate directly via your saved bookmark or official app rather than email links."
+  },
+  {
+    "id": "case-parcel-sms",
+    "title": "Unclaimed Delivery Fee SMS",
+    "medium": "sms",
+    "difficulty": "starter",
+    "senderOrSource": "+44 7700 900412",
+    "subjectOrHeadline": "Parcel Delivery Hold Notification",
+    "timestampLabel": "Yesterday, 06:42 PM",
+    "segments": [
+      {
+        "id": "seg-num",
+        "label": "Sender Number",
+        "text": "Unknown mobile number: +44 7700 900412"
+      },
+      {
+        "id": "seg-msg",
+        "label": "Message Text",
+        "text": "Your package could not be delivered due to an unpaid $1.99 customs fee."
+      },
+      {
+        "id": "seg-link",
+        "label": "Shortened Link",
+        "text": "Pay immediately to avoid return: bit.ly/post-fee-39x"
+      },
+      {
+        "id": "seg-note",
+        "label": "Carrier Note",
+        "text": "Reply STOP to opt out."
+      }
+    ],
+    "clues": [
+      {
+        "segmentId": "seg-num",
+        "reason": "Legitimate postal carriers rarely demand fees from random personal mobile numbers."
+      },
+      {
+        "segmentId": "seg-link",
+        "reason": "Obfuscated URL shortener hides the real destination where card details are harvested."
+      }
+    ],
+    "takeaway": "Smishing (SMS phishing) uses tiny urgent fees ($1–$3) and URL shorteners to steal full payment card credentials."
+  },
+  {
+    "id": "case-viral-news",
+    "title": "Viral Social Media Health Claim",
+    "medium": "news",
+    "difficulty": "intermediate",
+    "senderOrSource": "DailyTruthPulse.info",
+    "subjectOrHeadline": "SHOCKING: Scientists Admit Blue Light Glasses Erase 99% of Fatigue Overnight!",
+    "timestampLabel": "Shared 42K times",
+    "segments": [
+      {
+        "id": "seg-domain",
+        "label": "Publisher Domain",
+        "text": "Published on DailyTruthPulse.info (no editorial board or About page listed)"
+      },
+      {
+        "id": "seg-headline",
+        "label": "Headline Framing",
+        "text": "SHOCKING: Scientists Admit Blue Light Glasses Erase 99% of Fatigue Overnight!"
+      },
+      {
+        "id": "seg-quote",
+        "label": "Source Citation",
+        "text": "According to \"top researchers in Europe,\" a single pair replaces sleep hygiene completely."
+      },
+      {
+        "id": "seg-date",
+        "label": "Publication Timestamp",
+        "text": "Updated December 2026 • 3 min read"
+      },
+      {
+        "id": "seg-upsell",
+        "label": "Sponsored Offer",
+        "text": "Click below to buy our exclusive partner frames before they are banned!"
+      }
+    ],
+    "clues": [
+      {
+        "segmentId": "seg-headline",
+        "reason": "Sensationalist ALL-CAPS trigger words (\"SHOCKING\") and impossible absolute claims (\"99% overnight\")."
+      },
+      {
+        "segmentId": "seg-quote",
+        "reason": "Vague attribution (\"top researchers in Europe\") with zero named institutions or peer-reviewed studies."
+      },
+      {
+        "segmentId": "seg-upsell",
+        "reason": "Fear-of-missing-out (\"before they are banned\") tied directly to a product sales funnel."
+      }
+    ],
+    "takeaway": "Use lateral reading: check who runs the site, verify whether named peer-reviewed studies exist, and watch for miracle-cure sales pitches."
+  },
+  {
+    "id": "case-scholarship-dm",
+    "title": "Instant Scholarship Grant Offer",
+    "medium": "email",
+    "difficulty": "advanced",
+    "senderOrSource": "awards@edu-grant-foundation.org",
+    "subjectOrHeadline": "Congratulations! You were pre-selected for a $2,500 Student Tech Grant",
+    "timestampLabel": "Today, 11:05 AM",
+    "segments": [
+      {
+        "id": "seg-org",
+        "label": "Sender Header",
+        "text": "awards@edu-grant-foundation.org (registered 4 days ago)"
+      },
+      {
+        "id": "seg-hook",
+        "label": "Award Notice",
+        "text": "Even though you did not apply, our committee selected your profile for a $2,500 tech stipend."
+      },
+      {
+        "id": "seg-fee",
+        "label": "Claim Requirement",
+        "text": "To release funds, upload your government ID and pay a refundable $25 processing deposit via gift card."
+      },
+      {
+        "id": "seg-support",
+        "label": "Contact Line",
+        "text": "Questions? Reply directly to this thread."
+      }
+    ],
+    "clues": [
+      {
+        "segmentId": "seg-org",
+        "reason": "Newly registered look-alike .org domain not tied to any accredited university or agency."
+      },
+      {
+        "segmentId": "seg-hook",
+        "reason": "Unsolicited prize or grant that you never entered or applied for."
+      },
+      {
+        "segmentId": "seg-fee",
+        "reason": "Demanding upfront payment via gift cards and sensitive ID documents is a hallmark advance-fee scam."
+      }
+    ],
+    "takeaway": "Real grants and scholarships never charge an upfront gift-card fee or award money without an application."
+  }
+]

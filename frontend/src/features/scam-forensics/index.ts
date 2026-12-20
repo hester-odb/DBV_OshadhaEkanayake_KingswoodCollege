@@ -1,0 +1,1 @@
+export { ScamForensicsLab } from './ScamForensicsLab';

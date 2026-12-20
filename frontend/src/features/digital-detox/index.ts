@@ -1,0 +1,1 @@
+export { DigitalDetoxLab } from './DigitalDetoxLab';

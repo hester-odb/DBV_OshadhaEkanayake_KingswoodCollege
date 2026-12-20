@@ -1,0 +1,25 @@
+[
+  {
+    "id": "charter-demo-1",
+    "shareCode": "RES-DEMO01",
+    "ownerAlias": "Resilia Starter Blueprint",
+    "rules": [
+      {
+        "id": "rule-1",
+        "category": "privacy",
+        "statement": "Keep social profiles private and never post real-time school or home locations."
+      },
+      {
+        "id": "rule-2",
+        "category": "boundaries",
+        "statement": "Ask permission before sharing any photo or video that includes friends."
+      },
+      {
+        "id": "rule-3",
+        "category": "devices",
+        "statement": "Charge phones outside the bedroom after 10:00 PM for deeper sleep."
+      }
+    ],
+    "createdAt": "2026-12-01T08:00:00.000Z"
+  }
+]

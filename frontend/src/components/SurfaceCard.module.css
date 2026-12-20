@@ -1,0 +1,38 @@
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.accent-emerald {
+  border-top: 3px solid var(--accent-primary);
+}
+
+.accent-indigo {
+  border-top: 3px solid var(--accent-indigo);
+}
+
+.accent-teal {
+  border-top: 3px solid var(--accent-teal);
+}
+
+.accent-coral {
+  border-top: 3px solid var(--accent-coral);
+}
+
+.accent-amber {
+  border-top: 3px solid var(--accent-amber);
+}
+
+.accent-sage {
+  border-top: 3px solid var(--accent-primary);
+}

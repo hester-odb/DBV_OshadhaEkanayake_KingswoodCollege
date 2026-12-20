@@ -1,0 +1,74 @@
+[
+  {
+    "id": "detox-golden-hour",
+    "title": "First-Hour Sunrise Shield",
+    "durationMinutes": 60,
+    "category": "mindfulness",
+    "steps": [
+      "Keep your phone in another room or on Airplane Mode for the first 45–60 minutes after waking.",
+      "Drink water, stretch, and look at natural daylight before checking any notifications.",
+      "Write down one priority before opening social feeds or messages."
+    ],
+    "benefit": "Reduces morning cortisol spikes and stops reactive scrolling from hijacking your attention."
+  },
+  {
+    "id": "detox-walk-unplugged",
+    "title": "20-Minute Unplugged Walk",
+    "durationMinutes": 20,
+    "category": "movement",
+    "steps": [
+      "Step outside without headphones, podcasts, or checking step counters.",
+      "Notice 5 colors, 4 textures, and 3 natural sounds along your route.",
+      "Return with one fresh observation or idea written on paper."
+    ],
+    "benefit": "Restores default-mode brain recovery and eases eye strain from near-field screens."
+  },
+  {
+    "id": "detox-table-stack",
+    "title": "Screen-Free Meal Table",
+    "durationMinutes": 30,
+    "category": "connection",
+    "steps": [
+      "Place every device face-down in a basket or another room during lunch or dinner.",
+      "Focus fully on taste, pace, and real-world conversation.",
+      "Wait 10 minutes after finishing before picking devices back up."
+    ],
+    "benefit": "Deepens presence with friends and family while improving mindful eating."
+  },
+  {
+    "id": "detox-analog-sketch",
+    "title": "15-Minute Paper Sketch or Journal",
+    "durationMinutes": 15,
+    "category": "creativity",
+    "steps": [
+      "Grab a blank sheet of paper and pen—no tabs, no notifications.",
+      "Doodle, mind-map a project, or write three things you appreciated today.",
+      "Keep the page visible on your desk as an analog anchor."
+    ],
+    "benefit": "Engages tactile creativity without algorithmic comparison or feed pressure."
+  },
+  {
+    "id": "detox-gray-evening",
+    "title": "Sunset Grayscale & Dock",
+    "durationMinutes": 45,
+    "category": "mindfulness",
+    "steps": [
+      "Turn on grayscale display mode 45 minutes before bed to reduce dopamine color hooks.",
+      "Plug your phone in across the room instead of beside your pillow.",
+      "Read a physical book or listen to calm audio until sleepy."
+    ],
+    "benefit": "Protects melatonin onset and cuts late-night doomscrolling dramatically."
+  },
+  {
+    "id": "detox-20-20-20",
+    "title": "Micro Eye & Posture Reset",
+    "durationMinutes": 5,
+    "category": "movement",
+    "steps": [
+      "Every 20 minutes of study, look 20 feet away for 20 seconds.",
+      "Roll your shoulders back 5 times and take 4 slow belly breaths.",
+      "Drink a glass of water before resuming work."
+    ],
+    "benefit": "Prevents digital eye fatigue, neck tension, and cognitive tunnel vision."
+  }
+]
