@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, Menu, Moon, ShieldCheck, Sun, X } from 'lucide-react';
+import { ArrowLeft, Moon, ShieldCheck, Sun } from 'lucide-react';
 import styles from './App.module.css';
-import { PillarIcon } from './components/PillarIcon';
 import { PILLAR_CATALOG, PillarId } from './core/pillarCatalog';
 import { ConnectionMode, resilienceApi } from './core/ResilienceApiService';
 import { progressStore } from './core/ResilienceProgressStore';
@@ -21,7 +20,6 @@ export function App() {
   const [snapshot, setSnapshot] = useState(() => progressStore.getSnapshot());
   const [theme, setTheme] = useState(() => themeController.theme);
   const [connMode, setConnMode] = useState<ConnectionMode>(() => resilienceApi.mode);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const unsubProgress = progressStore.subscribe(setSnapshot);
@@ -35,20 +33,14 @@ export function App() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileMenuOpen]);
-
-  const navigate = useCallback((nextRoute: ActiveRoute) => {
-    setRoute(nextRoute);
-    setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const navigate = useCallback(
+    (nextRoute: ActiveRoute, buttonEl?: HTMLButtonElement | null) => {
+      setRoute(nextRoute);
+      buttonEl?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    []
+  );
 
   const handleComplete = useCallback((pillarId: PillarId) => {
     return (score: number, summary: string) => {
@@ -78,7 +70,7 @@ export function App() {
             <button
               type="button"
               className={`${styles.navBtn} ${route === 'overview' ? styles.navActive : ''}`}
-              onClick={() => navigate('overview')}
+              onClick={(e) => navigate('overview', e.currentTarget)}
             >
               Overview
             </button>
@@ -87,7 +79,7 @@ export function App() {
                 key={pillar.id}
                 type="button"
                 className={`${styles.navBtn} ${route === pillar.id ? styles.navActive : ''}`}
-                onClick={() => navigate(pillar.id)}
+                onClick={(e) => navigate(pillar.id, e.currentTarget)}
               >
                 {pillar.shortLabel}
               </button>
@@ -116,66 +108,8 @@ export function App() {
             >
               {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
             </button>
-            <button
-              type="button"
-              className={styles.menuBtn}
-              onClick={() => setMobileMenuOpen((open) => !open)}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-nav-drawer"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            >
-              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
           </div>
         </div>
-
-        {mobileMenuOpen && (
-          <nav
-            id="mobile-nav-drawer"
-            className={styles.mobileDrawer}
-            aria-label="Mobile navigation"
-          >
-            <div className={styles.drawerMeta}>
-              <span className={styles.modeBadge}>
-                {connMode === 'live-api'
-                  ? 'Live API'
-                  : connMode === 'standalone-local'
-                    ? 'Standalone Mode'
-                    : 'Checking...'}
-              </span>
-              <span className={styles.drawerProgress}>
-                {snapshot.completedCount}/{snapshot.totalPillars} completed
-              </span>
-            </div>
-
-            <button
-              type="button"
-              className={`${styles.drawerItem} ${route === 'overview' ? styles.drawerItemActive : ''}`}
-              onClick={() => navigate('overview')}
-            >
-              <ShieldCheck size={18} />
-              <span>Overview Hub</span>
-            </button>
-
-            {PILLAR_CATALOG.map((pillar) => {
-              const progress = snapshot.pillars[pillar.id];
-              return (
-                <button
-                  key={pillar.id}
-                  type="button"
-                  className={`${styles.drawerItem} ${route === pillar.id ? styles.drawerItemActive : ''}`}
-                  onClick={() => navigate(pillar.id)}
-                >
-                  <PillarIcon pillarId={pillar.id} size={18} />
-                  <span className={styles.drawerItemText}>{pillar.shortLabel}</span>
-                  {progress.completed && (
-                    <span className={styles.drawerScore}>{progress.score}%</span>
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-        )}
       </header>
 
       <main className={styles.main}>
